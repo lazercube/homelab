@@ -7,4 +7,3 @@ resources:
   - ingress.yaml
   - volumes.yaml
   - servicemonitor.yaml
-  - dashboard.yaml
