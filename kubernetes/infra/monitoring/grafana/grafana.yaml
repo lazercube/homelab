@@ -12,8 +12,16 @@ spec:
   
   deployment:
     spec:
+      strategy:
+        type: Recreate
       template:
         spec:
+          securityContext:
+            fsGroup: 10001
+          volumes:
+            - name: grafana-data
+              persistentVolumeClaim:
+                claimName: grafana-pvc
           containers:
             - name: grafana
               env:
@@ -30,7 +38,7 @@ spec:
   
   persistentVolumeClaim:
     spec:
-      storageClassName: proxmox-bulk
+      storageClassName: proxmox-fast
       volumeName: pv-grafana
       accessModes:
         - ReadWriteOnce
